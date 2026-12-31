@@ -30,7 +30,7 @@ const run = async () => {
   try {
     try { browser = await chromium.launch({ ...config.browser.launchOptions, timeout: 30000 }) }
     catch (error) { throw Object.assign(error, { exitCode: 75 }) }
-    for (const [name, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
+    for (const [name, width, height] of [['desktop', 1280, 800], ['mobile', 390, 844]]) {
       let page
       try { page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: name === 'mobile', hasTouch: name === 'mobile' }) }
       catch (error) { throw Object.assign(error, { exitCode: 75 }) }
